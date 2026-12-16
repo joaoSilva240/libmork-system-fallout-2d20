@@ -1,6 +1,10 @@
 {
   "name": "@libmork/libmork-system-fallout-2d20",
   "version": "1.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joaoSilva240/libmork-system-fallout-2d20.git"
+  },
   "publishConfig": {
     "access": "public"
   },
