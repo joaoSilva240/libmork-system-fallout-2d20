@@ -11,9 +11,13 @@
     "esModuleInterop": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": "../..",
+    "paths": {
+      "@libmork/sdk": ["packages/sdk/src/index.ts"],
+      "@libmork/sdk/*": ["packages/sdk/src/*"]
+    }
   },
-  "compilerOptions": { "baseUrl": "../..", "paths": { "@libmork/sdk": ["packages/sdk/src/index.ts"], "@libmork/sdk/*": ["packages/sdk/src/*"] } },
   "include": ["src/**/*.ts", "src/**/*.tsx", "manifest.json"],
   "exclude": ["node_modules", "dist", "release"]
 }

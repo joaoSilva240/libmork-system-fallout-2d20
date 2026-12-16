@@ -1,7 +1,9 @@
 {
-  "name": "libmork-system-fallout-2d20",
+  "name": "@libmork/libmork-system-fallout-2d20",
   "version": "1.0.0",
-  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "scripts": {
     "dev": "libmork-plugin dev",
@@ -12,7 +14,7 @@
     "test": "vitest run"
   },
   "devDependencies": {
-    "@libmork/plugin-kit": "^1.0.0",
+    "@libmork/plugin-kit": "^1.0.1",
     "@libmork/sdk": "^1.0.0",
     "@types/react": "^19.0.0",
     "lucide-react": "^1.37.0",
