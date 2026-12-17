@@ -38,9 +38,9 @@ jobs:
       - name: Build and validate plugin
         run: |
           npm run typecheck
-          npm run build
-          npm run validate
-          npm run pack
+          node ./node_modules/@libmork/plugin-kit/dist/cli.js build
+          node ./node_modules/@libmork/plugin-kit/dist/cli.js validate
+          node ./node_modules/@libmork/plugin-kit/dist/cli.js pack
           test -n "$(find release -maxdepth 1 -type f -name '*.lmpkg' -print -quit)"
           test -n "$(find release -maxdepth 1 -type f -name '*.lmpkg.sha256' -print -quit)"
 
