@@ -41,6 +41,8 @@ jobs:
           npm run build
           npm run validate
           npm run pack
+          test -n "$(find release -maxdepth 1 -type f -name '*.lmpkg' -print -quit)"
+          test -n "$(find release -maxdepth 1 -type f -name '*.lmpkg.sha256' -print -quit)"
 
       - name: Publish package to npm
         run: npm publish --access public --provenance
@@ -48,4 +50,12 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes release/*.lmpkg release/*.lmpkg.sha256
+        run: |
+          shopt -s nullglob
+          assets=(release/*.lmpkg release/*.lmpkg.sha256)
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "No .lmpkg release assets were generated" >&2
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" --generate-notes "${assets[@]}"
+
